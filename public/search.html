@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>COOKLINK • Search Results</title>
+
+  <!-- Main Site Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="page-peach">
+  <!-- ================= HEADER ================= -->
+  <header class="wrapper" style="background: transparent;">
+    <div class="nav">
+      <a class="brand" href="index.html">COOKLINK</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="grocery.html">Grocery List</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hr"></div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="wrapper" style="padding-top: 36px; padding-bottom: 48px;">
+
+    
+    <!-- Dynamic heading updated by JS -->
+    <h1
+  id="resultsHeading"
+  style="
+    text-align: center;
+    margin: 0 0 36px 0;
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  "
+>
+  Search Results
+</h1>
+
+    <!-- MUST be resultsGrid so script.js can inject the iframe -->
+    <section class="grid" id="resultsGrid">
+      <article class="card" style="grid-column: 1 / -1; text-align:center;">
+        Loading...
+      </article>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="wrapper">
+    © 2025 COOKLINK • Wavy FC
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <!-- IMPORTANT: All JS logic lives in script.js -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>

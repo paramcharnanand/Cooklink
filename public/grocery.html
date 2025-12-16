@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>COOKLINK • Grocery List</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="page-peach">
+  <header class="wrapper" style="background:transparent">
+    <div class="nav">
+      <a class="brand" href="index.html">COOKLINK</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="grocery.html" aria-current="page">Grocery List</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="login.html">Account</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hr"></div>
+  </header>
+
+  <main class="grocery-hero">
+    <section class="grocery-card">
+      <h1 class="grocery-title">Grocery List</h1>
+      <p class="grocery-subtitle">Save a dish and its ingredients to your account.</p>
+
+      <div class="grocery-row">
+        <input id="dishName" class="grocery-input" type="text" placeholder="Dish name (e.g., Pasta)" />
+      </div>
+
+      <div id="ingredientContainer" class="grocery-row" style="flex-direction:column">
+        <input class="ingredient-input grocery-input" type="text" placeholder="Ingredient (e.g., Tomato)" />
+      </div>
+
+      <div class="grocery-buttons" style="margin-top:12px">
+        <button id="addIngredientBtn" class="btn btn-outline" type="button">Add Ingredient</button>
+        <button id="saveDishBtn" class="btn" type="button">Save Dish</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="saved-section">
+    <div class="saved-header">
+      <h2 style="margin:0;font-size:1.3rem">Saved Dishes</h2>
+    </div>
+
+    <div id="savedDishes" class="saved-dishes-grid">
+      <!-- script.js loads saved dishes here -->
+    </div>
+  </section>
+
+  <footer class="wrapper">© 2025 COOKLINK • Wavy FC</footer>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>COOKLINK • Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="page-peach">
+  <header class="wrapper" style="background:transparent">
+    <div class="nav">
+      <a class="brand" href="index.html">COOKLINK</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="grocery.html">Grocery List</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="login.html" aria-current="page">Account</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hr"></div>
+  </header>
+
+  <main class="hero auth-hero">
+    <section class="search-card auth-card">
+      <h1>Log In</h1>
+      <p class="auth-subtitle">Sign in to access your grocery dishes.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="input-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" class="auth-input" placeholder="you@example.com" required />
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="auth-input" placeholder="Enter your password" required />
+        </div>
+
+        <button type="submit" class="btn auth-btn">Continue</button>
+
+        <p id="loginError" class="error-message"></p>
+
+        <p class="auth-helper">
+          Don’t have an account? <a href="register.html">Sign up</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrapper">© 2025 COOKLINK • Wavy FC</footer>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
