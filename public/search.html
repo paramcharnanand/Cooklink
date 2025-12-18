@@ -1,19 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ================= META & PAGE INFO ================= -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>COOKLINK • Search Results</title>
 
-  <!-- Main Site Styles -->
+  <!-- ================= MAIN STYLESHEET ================= -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body class="page-peach">
-  <!-- ================= HEADER ================= -->
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <!-- Displays site branding and navigation links -->
   <header class="wrapper" style="background: transparent;">
     <div class="nav">
+
+      <!-- Brand / Logo -->
       <a class="brand" href="index.html">COOKLINK</a>
+
+      <!-- Navigation Menu -->
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -22,42 +29,109 @@
         </ul>
       </nav>
     </div>
+
+    <!-- Divider Line -->
     <div class="hr"></div>
   </header>
 
   <!-- ================= MAIN CONTENT ================= -->
+  <!-- Displays search heading and dynamic search results -->
   <main class="wrapper" style="padding-top: 36px; padding-bottom: 48px;">
 
-    
-    <!-- Dynamic heading updated by JS -->
+    <!-- Search Results Heading -->
+    <!-- Updated dynamically based on query parameter -->
     <h1
-  id="resultsHeading"
-  style="
-    text-align: center;
-    margin: 0 0 36px 0;
-    font-size: 2.3rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-  "
->
-  Search Results
-</h1>
+      id="resultsHeading"
+      style="text-align:center; margin-bottom:36px;"
+    >
+      Search Results
+    </h1>
 
-    <!-- MUST be resultsGrid so script.js can inject the iframe -->
+    <!-- Results Grid -->
+    <!-- Cards are injected here via JavaScript -->
     <section class="grid" id="resultsGrid">
-      <article class="card" style="grid-column: 1 / -1; text-align:center;">
+
+      <!-- Default loading state -->
+      <article class="card" style="grid-column:1/-1; text-align:center;">
         Loading...
       </article>
+
     </section>
   </main>
 
   <!-- ================= FOOTER ================= -->
+  <!-- Footer with copyright information -->
   <footer class="wrapper">
     © 2025 COOKLINK • Wavy FC
   </footer>
 
-  <!-- ================= SCRIPTS ================= -->
-  <!-- IMPORTANT: All JS logic lives in script.js -->
-  <script src="js/script.js" defer></script>
+  <!-- ================= SEARCH SCRIPT ================= -->
+  <!-- Inline JavaScript that fetches and displays search results -->
+  <!-- IMPORTANT: Uses query string (?q=) from URL -->
+  <script>
+    // Loads search results based on URL query parameter
+    async function loadSearchResults() {
+
+      // Extract search parameters from URL
+      const params = new URLSearchParams(window.location.search);
+      const query = params.get("q");
+
+      // DOM references
+      const heading = document.getElementById("resultsHeading");
+      const grid = document.getElementById("resultsGrid");
+
+      // Handle missing search query
+      if (!query) {
+        heading.textContent = "No search query";
+        grid.innerHTML = "<p>No query provided.</p>";
+        return;
+      }
+
+      // Update heading with search term
+      heading.textContent = `Results for "${query}"`;
+
+      try {
+        // Fetch results from backend API
+        const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+        const data = await res.json();
+
+        // Handle empty or unsuccessful response
+        if (!data.success || data.results.length === 0) {
+          grid.innerHTML = "<p>No results found.</p>";
+          return;
+        }
+
+        // Clear loading state
+        grid.innerHTML = "";
+
+        // Create a card for each result
+        data.results.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          // Embed YouTube video result
+          card.innerHTML = `
+            <h3>${item.title}</h3>
+            <iframe
+              src="https://www.youtube.com/embed/${item.videoId}"
+              frameborder="0"
+              allowfullscreen>
+            </iframe>
+          `;
+
+          grid.appendChild(card);
+        });
+
+      } catch (err) {
+        // Handle fetch or parsing errors
+        console.error(err);
+        grid.innerHTML = "<p>Error loading search results.</p>";
+      }
+    }
+
+    // Run search on page load
+    loadSearchResults();
+  </script>
+
 </body>
 </html>

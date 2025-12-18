@@ -1,32 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ================= META & PAGE INFO ================= -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>COOKLINK • Home</title>
+
+  <!-- ================= MAIN STYLESHEET ================= -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body class="page-peach">
 
-  <!-- ================= HEADER ================= -->
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <!-- Displays site branding and main navigation links -->
   <header class="site-header">
     <div class="container nav">
+
+      <!-- Brand / Logo -->
       <a class="brand" href="index.html">COOKLINK</a>
+
+      <!-- Navigation Links -->
       <nav>
         <a href="index.html" class="active">Home</a>
         <a href="grocery.html">Grocery List</a>
         <a href="about.html">About</a>
+
+        <!-- 🔑 AUTH LINK -->
+        <!-- Populated dynamically via JavaScript (Account / Logout) -->
+        <span id="authLink"></span>
       </nav>
     </div>
   </header>
 
-  <!-- ================= HERO ================= -->
+  <!-- ================= HERO SECTION ================= -->
+  <!-- Main landing section with search functionality -->
   <section class="hero">
     <div class="container hero-content">
+
+      <!-- Hero Heading -->
       <h1>Cook Smarter. Eat Better.</h1>
       <p>Search recipes and instantly get video guides + ingredients.</p>
 
+      <!-- Search Form -->
+      <!-- Submits user query to search page -->
       <form id="homeSearchForm" class="hero-search">
         <input
           id="homeQuery"
@@ -36,43 +53,68 @@
         <button type="submit">Search</button>
       </form>
 
-      <span class="helper-text">Try: Chicken, Noodles, Tiramisu</span>
+      <!-- Search Suggestions -->
+      <span class="helper-text">
+        Try: Chicken, Noodles, Tiramisu
+      </span>
     </div>
   </section>
 
-  <!-- ================= POPULAR SEARCHES ================= -->
+  <!-- ================= POPULAR SEARCHES SECTION ================= -->
+  <!-- Quick-access cards for common recipe searches -->
   <section class="container section">
     <h2 class="section-title">Popular Searches</h2>
 
     <div class="card-grid">
-      <div class="food-card" onclick="location.href='search.html?q=pasta'">
+
+      <!-- Popular Item: Pasta -->
+      <div
+        class="food-card"
+        onclick="location.href='search.html?q=pasta'"
+      >
         <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e" />
         <h3>Pasta</h3>
       </div>
 
-      <div class="food-card" onclick="location.href='search.html?q=pizza'">
-        <img src="https://images.unsplash.com/photo-1548365328-8b849e6b7f9a" />
+      <!-- Popular Item: Pizza -->
+      <div
+        class="food-card"
+        onclick="location.href='search.html?q=pizza'"
+      >
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/14302822955495771122_0" />
         <h3>Pizza</h3>
       </div>
 
-      <div class="food-card" onclick="location.href='search.html?q=noodles'">
+      <!-- Popular Item: Noodles -->
+      <div
+        class="food-card"
+        onclick="location.href='search.html?q=noodles'"
+      >
         <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246" />
         <h3>Noodles</h3>
       </div>
 
-      <div class="food-card" onclick="location.href='search.html?q=dessert'">
-        <img src="https://images.unsplash.com/photo-1505253216365-9c0c6cbe3f5d" />
+      <!-- Popular Item: Desserts -->
+      <div
+        class="food-card"
+        onclick="location.href='search.html?q=dessert'"
+      >
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/3628804920583238722_0" />
         <h3>Desserts</h3>
       </div>
+
     </div>
   </section>
 
   <!-- ================= FOOTER ================= -->
+  <!-- Site footer with copyright information -->
   <footer class="site-footer">
     © 2025 COOKLINK • Wavy FC
   </footer>
 
+  <!-- ================= JAVASCRIPT ================= -->
+  <!-- Handles search behavior, authentication links, and UI logic -->
   <script src="js/script.js" defer></script>
+
 </body>
 </html>
- 

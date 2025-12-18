@@ -1,59 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ================= META & PAGE INFO ================= -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>COOKLINK • About</title>
+
+  <!-- ================= MAIN STYLESHEET ================= -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body class="page-peach">
-  <header class="wrapper" style="background:transparent">
-    <div class="nav">
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <!-- Contains site branding and main navigation links -->
+  <header class="site-header">
+    <div class="container nav">
+      <!-- Brand / Logo -->
       <a class="brand" href="index.html">COOKLINK</a>
+
+      <!-- Navigation Menu -->
       <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="grocery.html">Grocery List</a></li>
-          <li><a href="about.html" aria-current="page">About</a></li>
-          <li><a href="login.html">Account</a></li>
-        </ul>
+        <a href="index.html">Home</a>
+        <a href="grocery.html">Grocery List</a>
+        <a href="about.html" class="active">About</a>
       </nav>
     </div>
-    <div class="hr"></div>
   </header>
 
-  <main class="wrapper" style="padding-top:28px">
-    <section class="about-section">
-      <h1>About COOKLINK</h1>
-
-      <p class="about-text">
-        COOKLINK helps you search recipes quickly and save dishes + ingredients into your grocery list.
-        This project demonstrates a full-stack workflow with HTML/CSS/JS on the front-end and Node/Express/PostgreSQL on the back-end.
+  <!-- ================= ABOUT HERO SECTION ================= -->
+  <!-- Introductory section describing Cooklink’s purpose -->
+  <section class="hero" style="padding-bottom:40px">
+    <div class="container hero-content">
+      <h1>About Cooklink</h1>
+      <p>
+        Cook smarter, save time, and enjoy cooking with confidence.
       </p>
+    </div>
+  </section>
 
-      <div class="mission-vision">
-        <h2>Mission</h2>
-        <p style="margin:0;line-height:1.7">
-          Make cooking easier by connecting recipe discovery with organized grocery planning.
+  <!-- ================= ABOUT MAIN CONTENT ================= -->
+  <!-- Contains all informational cards explaining the platform -->
+  <section class="container section">
+
+    <!-- What is Cooklink -->
+    <div class="card" style="margin-bottom:30px">
+      <h2>🍳 What is Cooklink?</h2>
+      <p>
+        <strong>Cooklink</strong> is a smart recipe discovery platform designed to
+        simplify everyday cooking. Instead of browsing endless blogs or videos,
+        Cooklink allows users to search for dishes and instantly view
+        curated video recipes along with ingredient planning tools.
+      </p>
+      <p>
+        The goal of Cooklink is to bridge the gap between inspiration and execution —
+        helping users move quickly from “What should I cook?” to “Let’s cook!”
+      </p>
+    </div>
+
+    <!-- Key Features -->
+    <div class="card" style="margin-bottom:30px">
+      <h2>🎯 Key Features</h2>
+      <ul style="margin-left:18px; line-height:1.8">
+        <li>🔍 Smart recipe search powered by YouTube</li>
+        <li>📺 Embedded cooking video guides</li>
+        <li>📝 Personalized grocery list for saved dishes</li>
+        <li>🔐 Secure user accounts with session-based authentication</li>
+        <li>💾 Save, view, and delete dishes anytime</li>
+      </ul>
+    </div>
+
+    <!-- How the Application Works -->
+    <div class="card" style="margin-bottom:30px">
+      <h2>⚙️ How It Works</h2>
+      <p>
+        Users begin by creating an account and logging in securely.
+        Once logged in, they can search for any dish — such as pasta, pizza,
+        or desserts — and instantly receive video-based recipes.
+      </p>
+      <p>
+        When a user decides to cook a dish, they can save it along with
+        its ingredients to their personal grocery list, making meal
+        planning simple and organized.
+      </p>
+    </div>
+
+    <!-- Technologies Used -->
+    <div class="card" style="margin-bottom:30px">
+      <h2>🛠️ Technology Used</h2>
+      <ul style="margin-left:18px; line-height:1.8">
+        <li>Frontend: HTML, CSS, JavaScript</li>
+        <li>Backend: Node.js, Express.js</li>
+        <li>Database: PostgreSQL</li>
+        <li>Authentication: Express Sessions + BCrypt</li>
+        <li>API Integration: YouTube Data API</li>
+      </ul>
+    </div>
+
+    <!-- Project Vision -->
+    <div class="card">
+      <h2>🚀 Our Vision</h2>
+      <p>
+        Cooklink is built with the vision of making cooking more accessible,
+        enjoyable, and efficient for students and busy individuals.
+        By combining technology with everyday needs, Cooklink demonstrates
+        how full-stack web applications can solve real-world problems.
+      </p>
+      <p>
+        This project reflects strong foundations in full-stack development,
+        API integration, database management, and user-centric design.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ================= TEAM SECTION ================= -->
+  <!-- Displays project contributors and their roles -->
+  <section class="container section">
+    <h2 class="section-title">Our Team</h2>
+
+    <div class="card-grid">
+
+      <!-- Team Member: Khushvi -->
+      <div class="card" style="text-align:center">
+        <img
+          src="images/khushvi.jpeg"
+          alt="Khushvi Amit Patel"
+          class="team-photo"
+        />
+        <h3>Khushvi Amit Patel</h3>
+        <p class="team-role">
+          Frontend Development<br />
+          UI / UX Design<br />
+          API Integration
         </p>
       </div>
 
-      <div class="about-cards">
-        <div class="card">
-          Easy search + YouTube recipe videos
-        </div>
-        <div class="card">
-          Save dishes and ingredients to your account
-        </div>
-        <div class="card">
-          Full-stack: Express + PostgreSQL + sessions
-        </div>
+      <!-- Team Member: Param -->
+      <div class="card" style="text-align:center">
+        <img
+          src="images/IMG_0734 2.jpeg"
+          alt="Param Charnanand"
+          class="team-photo"
+        />
+        <h3>Param Charnanand</h3>
+        <p class="team-role">
+          Backend Development<br />
+          Database Design<br />
+          Authentication & Sessions
+        </p>
       </div>
-    </section>
-  </main>
 
-  <footer class="wrapper">© 2025 COOKLINK • Wavy FC</footer>
+      <!-- Team Member: Arya -->
+      <div class="card" style="text-align:center">
+        <img
+          src="images/arya.jpeg"
+          alt="Arya Varia"
+          class="team-photo"
+        />
+        <h3>Arya Varia</h3>
+        <p class="team-role">
+          Backend Logic<br />
+          API Handling<br />
+          Testing & Debugging
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Team Description Footer -->
+    <p class="team-footer">
+      Cooklink was built as a collaborative full-stack project where each member
+      contributed to both the technical implementation and the overall user
+      experience.
+    </p>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <!-- Site copyright information -->
+  <footer class="site-footer">
+    © 2025 COOKLINK • Wavy FC
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <!-- Main JavaScript file for client-side functionality -->
   <script src="js/script.js" defer></script>
 </body>
 </html>

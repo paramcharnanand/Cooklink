@@ -1,16 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ================= META & PAGE INFO ================= -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>COOKLINK • Grocery List</title>
+
+  <!-- ================= MAIN STYLESHEET ================= -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body class="page-peach">
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <!-- Contains site branding and navigation links -->
   <header class="wrapper" style="background:transparent">
     <div class="nav">
+
+      <!-- Brand / Logo -->
       <a class="brand" href="index.html">COOKLINK</a>
+
+      <!-- Navigation Menu -->
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -20,40 +30,94 @@
         </ul>
       </nav>
     </div>
+
+    <!-- Divider Line -->
     <div class="hr"></div>
   </header>
 
+  <!-- ================= GROCERY HERO / FORM SECTION ================= -->
+  <!-- Main section where users add dishes and ingredients -->
   <main class="grocery-hero">
     <section class="grocery-card">
+
+      <!-- Page Title -->
       <h1 class="grocery-title">Grocery List</h1>
-      <p class="grocery-subtitle">Save a dish and its ingredients to your account.</p>
+      <p class="grocery-subtitle">
+        Save a dish and its ingredients to your account.
+      </p>
 
+      <!-- Dish Name Input -->
       <div class="grocery-row">
-        <input id="dishName" class="grocery-input" type="text" placeholder="Dish name (e.g., Pasta)" />
+        <input
+          id="dishName"
+          class="grocery-input"
+          type="text"
+          placeholder="Dish name (e.g., Pasta)"
+        />
       </div>
 
-      <div id="ingredientContainer" class="grocery-row" style="flex-direction:column">
-        <input class="ingredient-input grocery-input" type="text" placeholder="Ingredient (e.g., Tomato)" />
+      <!-- Ingredient Input Container -->
+      <!-- Additional ingredient inputs are dynamically added here -->
+      <div
+        id="ingredientContainer"
+        class="grocery-row"
+        style="flex-direction:column"
+      >
+        <input
+          class="ingredient-input grocery-input"
+          type="text"
+          placeholder="Ingredient (e.g., Tomato)"
+        />
       </div>
 
+      <!-- Action Buttons -->
       <div class="grocery-buttons" style="margin-top:12px">
-        <button id="addIngredientBtn" class="btn btn-outline" type="button">Add Ingredient</button>
-        <button id="saveDishBtn" class="btn" type="button">Save Dish</button>
+        <button
+          id="addIngredientBtn"
+          class="btn btn-outline"
+          type="button"
+        >
+          Add Ingredient
+        </button>
+
+        <button
+          id="saveDishBtn"
+          class="btn"
+          type="button"
+        >
+          Save Dish
+        </button>
       </div>
+
     </section>
   </main>
 
+  <!-- ================= SAVED DISHES SECTION ================= -->
+  <!-- Displays all dishes saved by the logged-in user -->
   <section class="saved-section">
+
+    <!-- Section Header -->
     <div class="saved-header">
       <h2 style="margin:0;font-size:1.3rem">Saved Dishes</h2>
     </div>
 
+    <!-- Saved Dishes Grid -->
+    <!-- Content is dynamically loaded via JavaScript -->
     <div id="savedDishes" class="saved-dishes-grid">
       <!-- script.js loads saved dishes here -->
     </div>
+
   </section>
 
-  <footer class="wrapper">© 2025 COOKLINK • Wavy FC</footer>
+  <!-- ================= FOOTER ================= -->
+  <!-- Footer with copyright information -->
+  <footer class="wrapper">
+    © 2025 COOKLINK • Wavy FC
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <!-- Handles grocery list logic and saved dishes -->
   <script src="js/script.js" defer></script>
+
 </body>
 </html>
