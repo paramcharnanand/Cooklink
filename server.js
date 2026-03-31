@@ -110,6 +110,15 @@ app.post("/login", async (req, res) => {
     res.json({ success: false });
   }
 });
+// ==========================
+// LOGOUT
+// ==========================
+app.post("/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.clearCookie("cooklink.sid");
+    res.json({ success: true });
+  });
+});
 
 // ==========================
 // SAVE DISH

@@ -137,17 +137,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    fetch(`/api/youtube-search?q=${encodeURIComponent(query)}`)
+    ffetch(`/api/search?q=${encodeURIComponent(query)}`)
       .then(res => res.json())
       .then(data => {
-        if (!data.success || !data.videos.length) {
+        if (!data.success || !data.results.length) { {
           resultsGrid.innerHTML = "<p>No results found.</p>";
           return;
         }
+      }
 
         resultsGrid.innerHTML = "";
 
-        data.videos.forEach(video => {
+        data.results.forEach(video => {
           const card = document.createElement("article");
           card.className = "card";
           card.innerHTML = `
